@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7A0D0D">
+<meta name="description" content="TSOME NE NYO · Modulo 9 : feuilles GROUPE 1 à 9 du tableau des grilles, tirage officiel, grilles gagnantes, bilan et carnet de mises. LOME-TOGO.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TSOME MODULO 9">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>TSOME NE NYO · MODULO 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: neuf gros boutons numérotés en haut, puis la feuille générée telle qu'elle apparaît dans Excel : un tableau par pivot, huit blocs de grilles côte à côte. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --surface2:#E3E9ED; --fg:#12202A; --muted:#566874; --line:#C9D4DA;
+  --cold:#2F6FA8; --on-cold:#FFFFFF;
+  --accent:#0A6B6B; --accent-fg:#FFFFFF; --pivot:#0A6B6B; --pivot-bg:#D6EBEA; --hit:#F2B33D; --on-hit:#1B1405; --bad:#B3261E; --gold:#B07A00;
+  --f-display:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E161C; --surface:#16222A; --surface2:#1D2B35; --fg:#E6EEF2; --muted:#93A4AF; --line:#2B3C47;
+  --accent:#4FC3B8; --accent-fg:#06201E; --pivot:#4FC3B8; --pivot-bg:#17393A; --hit:#E7A93B; --on-hit:#1B1405; --bad:#FF8A80; --gold:#FFD34D; --cold:#6BA8E0; --on-cold:#08141F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E161C; --surface:#16222A; --surface2:#1D2B35; --fg:#E6EEF2; --muted:#93A4AF; --line:#2B3C47;
+  --accent:#4FC3B8; --accent-fg:#06201E; --pivot:#4FC3B8; --pivot-bg:#17393A; --hit:#E7A93B; --on-hit:#1B1405; --bad:#FF8A80; --gold:#FFD34D; --cold:#6BA8E0; --on-cold:#08141F; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 14px/1.5 var(--f-body);
+  padding-block:0 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{font:500 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* Bandeau d'entête : rouge profond du logo, nom en dégradé doré. Même look en thème clair et sombre. */
+header.brand{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:16px;padding:16px 22px;border-radius:14px;
+  background:radial-gradient(120% 160% at 0% 0%,#B01818 0%,#7A0D0D 55%,#4A0808 100%);border:1px solid #C99700;box-shadow:0 0 0 3px #4A0808,0 0 0 4px #E0B33A55}
+.logo{flex:none;width:170px;height:auto;display:block;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.bname{flex:1 1 260px;min-width:0}
+h1{margin:0;font:700 40px/1.05 var(--f-display);letter-spacing:.02em;color:#F2B705;
+  background:linear-gradient(180deg,#FFF0B3 0%,#F7C71E 45%,#C99700 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;overflow-wrap:anywhere}
+.bname .tag{margin-top:6px;font:500 12px/1.4 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:#F1D98E}
+.addr{font-style:normal;display:flex;flex-direction:column;gap:2px;font:500 14px/1.45 var(--f-mono);color:#F6E3B0;text-align:right}
+.addr .city{font:600 14px/1.45 var(--f-body);letter-spacing:.12em;color:#F7C71E;margin-top:2px}
+.intro{margin:14px 0 14px}
+@media (max-width:640px){.addr{text-align:left;flex:1 1 100%}}
+h2{font:600 20px/1.2 var(--f-display);margin:0}
+h3{font:600 14px/1.2 var(--f-body);margin:0}
+.note{color:var(--muted);font-size:13px;max-width:70ch}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:6px}
+.gb{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;min-height:60px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;font:600 14px var(--f-body)}
+.gb .n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--surface2);font:600 17px var(--f-mono)}
+.gb small{display:block;font:400 11px var(--f-body);color:var(--muted);margin-top:2px}
+.gb[aria-pressed=true]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.gb[aria-pressed=true] .n{background:rgba(255,255,255,.22);color:inherit}
+.gb[aria-pressed=true] small{color:inherit;opacity:.85}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px}
+.row2{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+button.act{font:500 13px var(--f-body);cursor:pointer;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);padding:8px 14px;min-height:38px}
+button.alt{font:500 13px var(--f-body);cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 14px;min-height:38px}
+.nums{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.nums span{font:500 12px var(--f-mono);min-width:30px;text-align:center;padding:3px 0;border-radius:4px;background:var(--surface2);font-variant-numeric:tabular-nums}
+.nums span.own{background:var(--pivot-bg);color:var(--pivot);font-weight:600}
+.pivots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pivots a{font:500 13px var(--f-mono);padding:5px 10px;border-radius:6px;border:1px solid var(--line);color:var(--fg);text-decoration:none;background:var(--surface)}
+.set{margin-top:18px;scroll-margin-top:12px}
+.set h3{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}
+.set h3 .tag{font:400 12px var(--f-mono);color:var(--muted)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;font:400 12.5px var(--f-mono);font-variant-numeric:tabular-nums;width:max-content;min-width:100%}
+th{font:500 11px var(--f-mono);color:var(--muted);text-align:center;padding:6px 0;background:var(--surface2);border-bottom:1px solid var(--line);letter-spacing:.02em}
+td{text-align:center;padding:4px 0;min-width:30px;border-bottom:1px solid var(--line)}
+td.p{background:var(--pivot-bg);color:var(--pivot);font-weight:600}
+td.e,th.e{padding:0;min-width:0;width:14px;background:var(--bg);border-bottom:0}
+td.rn{color:var(--muted);background:var(--surface2);min-width:28px;position:sticky;left:0}
+th.rn{position:sticky;left:0}
+tr:last-child td{border-bottom:0}
+.toast{margin-left:8px;font-size:13px;color:var(--muted)}
+textarea#tsv{width:100%;height:140px;margin-top:10px;font:12px var(--f-mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px}
+#draw{margin-top:0}
+.cells{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.cells input{width:64px;height:64px;text-align:center;font:600 28px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:0}
+.cells input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.cells input.ok{border-color:var(--accent);background:var(--pivot-bg)}
+.cells input.bad{border-color:var(--bad)}
+.dmsg{min-height:20px;margin-top:8px;font-size:13px;color:var(--muted)}
+.dmsg.err{color:var(--bad)}
+td.hit,.nums span.hit{background:var(--hit);color:var(--on-hit);font-weight:600}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sum span{background:var(--surface2);border-radius:6px;padding:4px 10px;font:500 12px var(--f-mono)}
+td.gw{box-shadow:inset 0 3px 0 var(--gold),inset 0 -3px 0 var(--gold)}
+td.gw.gl{box-shadow:inset 0 3px 0 var(--gold),inset 0 -3px 0 var(--gold),inset 3px 0 0 var(--gold)}
+td.gw.gr{box-shadow:inset 0 3px 0 var(--gold),inset 0 -3px 0 var(--gold),inset -3px 0 0 var(--gold)}
+.legend{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:26px;height:14px;border:3px solid var(--gold);border-radius:2px}
+table.gt{width:100%;min-width:520px}
+table.gt th,table.gt td{text-align:right;padding:7px 10px;min-width:0;font-size:13px}
+table.gt th:first-child,table.gt td:first-child{text-align:left}
+table.gt th small{display:block;font:400 10px var(--f-body);letter-spacing:0;color:var(--muted)}
+table.gt tr.cur td{background:var(--pivot-bg)}
+table.gt tr.cur td:first-child{font-weight:600}
+table.gt tr.row{cursor:pointer}
+.savebar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px}
+.savebar .f{display:flex;flex-direction:column;gap:4px;flex:1 1 220px;min-width:0}
+.savebar label{font:500 11px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.savebar input{font:500 14px var(--f-body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:38px;width:100%}
+button.act[disabled]{opacity:.55;cursor:default}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.tile{background:var(--surface2);border-radius:8px;padding:10px 12px;min-width:0}
+.tile .v{font:600 20px var(--f-mono);font-variant-numeric:tabular-nums}
+.tile .l{font:500 11px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+table.cn{width:100%;min-width:680px}
+table.cn th{text-align:left;padding:6px 10px;white-space:nowrap}
+table.cn td{padding:5px 2px;min-width:0}
+/* Compteurs : style "tableau de bord à chiffres" rouge sombre et or, volontairement différent des pivots (vert-bleu). */
+#counter{border-top:4px solid #C99700}
+table.cn td.cc{width:8.5%;line-height:1.1;padding:8px 2px;background:var(--surface)}
+table.cn td.cc b{display:block;font:500 12px var(--f-mono);color:var(--muted);margin-bottom:4px}
+.odo{display:inline-block;min-width:34px;padding:3px 7px;border-radius:5px;background:linear-gradient(180deg,#0B3D22,#05201A);border:1px solid #1E6B45;
+  color:#F7C71E;font:600 15px/1.2 var(--f-mono);font-variant-numeric:tabular-nums;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.odo.z{color:#8FA05A;background:#07281A;border-color:#185236}
+.odo.top{border-color:#F7C71E;box-shadow:0 0 0 2px #F7C71E55,inset 0 1px 0 rgba(255,255,255,.12)}
+.odo.tot{font-size:14px;min-width:44px}
+table.cn td.tt{padding:5px 10px;text-align:right}
+table.cn th[scope=row]{color:var(--muted)}
+#counter .tile{background:linear-gradient(180deg,#0B3D22,#07281A);border:1px solid #1E6B45}
+#counter .tile .l{color:#F1D98E}
+#counter .tile .v{color:#F7C71E}
+#counter button.sm[aria-pressed=true]{background:#14663A;border-color:#C99700;color:#F7C71E}
+.set h3 .tag.cnt{background:linear-gradient(180deg,#0B3D22,#07281A);color:#F7C71E;border:1px solid #1E6B45;border-radius:5px;padding:1px 8px;font:600 12px var(--f-mono)}
+.hist{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:12px}
+.hist .r{display:flex;gap:10px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line);font:400 12.5px var(--f-mono);flex-wrap:wrap}
+.hist .r:last-child{border-bottom:0}
+.hist .r .lb{font:500 13px var(--f-body);min-width:90px}
+.hist .r .d{color:var(--muted);margin-left:auto}
+button.sm{font:500 12px var(--f-body);cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:4px 10px;min-height:30px}
+button.sm[aria-pressed=true]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+button.danger{border-color:var(--bad);color:var(--bad)}
+@media (max-width:520px){h1{font-size:30px}.logo{width:130px}header.brand{padding:14px 16px}.cells input{width:54px;height:56px;font-size:24px}}
+.sv{display:inline-block;min-width:34px;padding:3px 6px;border-radius:5px;background:var(--surface2);color:var(--fg);font:600 14px var(--f-mono);font-variant-numeric:tabular-nums}
+.sv.hot{background:var(--hit);color:var(--on-hit)}
+.sv.cold{background:var(--cold);color:var(--on-cold)}
+.sp{display:block;font:400 10px var(--f-mono);color:var(--muted);margin-top:2px}
+table.st{min-width:680px}
+.tile .v.sm2{font-size:15px;line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:baseline;gap:6px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface2)}
+.chip i{font:500 11px var(--f-mono);color:var(--muted);font-style:normal}
+.chip b{font:600 15px var(--f-mono)}
+.chip small{font:400 11px var(--f-body);color:var(--muted)}
+.chip.pick{background:var(--hit);color:var(--on-hit);border-color:var(--hit)}
+.chip.pick i,.chip.pick small{color:inherit;opacity:.8}
+.warn{margin-top:12px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--hit);background:var(--surface2);font-size:13px}
+</style>
+<style>
+/* Base d'une page autonome (hors Claude) : marges nulles et zones sûres de l'écran du téléphone */
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.m9t{width:100%;min-width:540px;border-collapse:collapse}.m9t th,.m9t td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}.m9t th:first-child,.m9t td:first-child{text-align:left}.m9t th{font:500 11px/1.2 var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.lbl{font:500 9.5px/1.2 var(--f-mono);white-space:nowrap;letter-spacing:0;text-transform:none;text-align:center}
+</style>
+<div class="wrap">
+  <header class="brand">
+    <img class="logo" alt="Logo TSOME NE NYO" src="data:image/webp;base64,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" alt="Logo LOTO AZARAKOR" width="96" height="96">
+    <div class="bname">
+      <h1>TSOME NE NYO</h1>
+      <div class="tag">Tableau des grilles · Modulo 9</div>
+    </div>
+    <address class="addr">
+      <span>Tel.: +22890399015</span>
+      <span>Tel.: +22898708818</span>
+      <span class="city">LOME-TOGO</span>
+    </address>
+  </header>
+  <p class="note intro" id="intro"></p>
+  <section class="panel" id="draw" style="margin-bottom:14px">
+    <div class="row2"><div><h2>Saisie du tirage officiel</h2><p class="note" style="margin:4px 0 0">Tapez les 5 numéros à 2 chiffres (par exemple 07, 45, 90). Le curseur passe tout seul à la case suivante.</p></div>
+    <button class="alt" id="clear" type="button">Effacer</button></div>
+    <div class="cells" id="cells" role="group" aria-label="Tirage officiel, 5 numéros">
+      <input id="d0" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Numéro 1" placeholder="--">
+      <input id="d1" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Numéro 2" placeholder="--">
+      <input id="d2" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Numéro 3" placeholder="--">
+      <input id="d3" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Numéro 4" placeholder="--">
+      <input id="d4" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Numéro 5" placeholder="--">
+    </div>
+    <div class="dmsg" id="dmsg" role="status"></div>
+    <div class="savebar"><div class="f"><label for="dlabel">Nom du tirage (facultatif)</label><input id="dlabel" type="text" maxlength="40" autocomplete="off" placeholder="par exemple N°1341"></div>
+      <button class="act" id="savebtn" type="button" disabled>Enregistrer le tirage</button></div>
+  </section>
+  <section class="panel" id="gains" style="margin-bottom:14px" aria-live="polite"></section>
+  <section class="panel" id="counter" style="margin-bottom:14px"></section>
+  <section class="panel" id="stats" style="margin-bottom:14px"></section>
+  <section class="panel" id="m9" style="margin-bottom:14px"></section>
+  <section class="panel" id="import" style="margin-bottom:14px">
+    <h2>Importer des tirages</h2>
+    <p class="note" style="margin:4px 0 0">Collez les tirages, un par ligne : le numéro du tirage puis les 5 numéros, par exemple <b>N°1347 07 45 90 12 33</b>. Ou choisissez un fichier .csv ou .txt. Un tirage dont le numéro est déjà en mémoire est ignoré.</p>
+    <textarea id="imptxt" aria-label="Tirages à importer" placeholder="N°1347 07 45 90 12 33&#10;N°1348 02 18 51 64 88" style="width:100%;height:110px;margin-top:10px;font:12px var(--f-mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px"></textarea>
+    <div class="savebar"><div class="f"><label for="impfile">Fichier (.csv, .txt)</label><input id="impfile" type="file" accept=".csv,.txt,text/plain,text/csv"></div>
+      <button class="act" id="impbtn" type="button">Importer</button></div>
+    <div class="seg"><button class="alt" id="impbase" type="button">Recharger les tirages LOTO Diamant 2026 (N°1298 à N°1346)</button></div>
+    <div class="dmsg" id="impmsg" role="status"></div>
+  </section>
+  <div class="btns" id="btns" role="group" aria-label="Choix de la feuille"></div>
+  <section id="sheet" aria-live="polite"></section>
+</div>
+<script>
+//ENGINE-START
+const grp=n=>n%9||9;
+const GROUPS={};for(let g=1;g<=9;g++)GROUPS[g]=[];for(let n=1;n<=90;n++)GROUPS[grp(n)].push(n);
+const blocksOf=g=>[1,2,3,4,5,6,7,8,9].filter(h=>h!==g);   // les 8 autres groupes, dans l'ordre des 8 blocs de la feuille
+// Fichier TABLEAU_GRILLES_MODULO9 : feuille GROUPE g = titre + 8 blocs (un par autre groupe h) de 6 lignes, séparés par une ligne vide.
+// Chaque bloc = 20 ensembles côte à côte (A:E, G:K, M:Q ...) : le pivot p (10 pivots du groupe g, chacun 2 fois) avec 5 numéros du groupe h (1re moitié, puis 2e moitié).
+// Un ensemble = 6 numéros [p,a1..a5]. Ses 6 grilles de 5 numéros sont les lignes 1 à 6 : on retire a5, a4, a3, a2, a1, puis p. Règle vérifiée sur les 43 200 cellules du fichier.
+const NBLOC=8,NCB=20,NROW=6;
+const sixOf=(g,m,cb)=>[GROUPS[g][cb>>1]].concat(GROUPS[blocksOf(g)[m]].slice(5*(cb&1),5*(cb&1)+5));
+const rowOf=(six,i)=>six.filter((_,k)=>k!==5-i);
+// Nom d'un ensemble (exemple du fichier : « bloc 1_pivot 10(G1-G2) ») : numéro du bloc, pivot, groupe de la feuille - groupe associé.
+const labelOf=(g,m,cb)=>`bloc ${m+1}_pivot ${GROUPS[g][cb>>1]}(G${g}-G${blocksOf(g)[m]})`;
+// Feuille complète comme dans Excel : 57 lignes x 119 colonnes. A1 = « GROUPE g » ; pour chaque bloc : une ligne de noms (A2, A9, ... un nom au début de chaque ensemble)
+// puis 6 lignes de grilles (A3:DO8, A10:DO15, ... A52:DO57).
+function sheetMatrix(g){
+  const M=Array.from({length:1+7*NBLOC},()=>Array(6*NCB-1).fill(null));
+  M[0][0]='GROUPE '+g;
+  for(let m=0;m<NBLOC;m++)for(let cb=0;cb<NCB;cb++){const six=sixOf(g,m,cb);
+    M[1+7*m][6*cb]=labelOf(g,m,cb);
+    for(let i=0;i<NROW;i++){const r=rowOf(six,i);for(let j=0;j<5;j++)M[2+7*m+i][6*cb+j]=r[j];}}
+  return M;
+}
+//ENGINE-END
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur=1;let DRAW=null;
+function colName(i){let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
+function optInfo(){return {tot:96,sheet:960,all:8640};}
+function renderOpt(){
+  const I=optInfo();document.getElementById('intro').textContent=`Touchez un bouton pour générer la feuille GROUPE correspondante : 8 blocs de 20 ensembles de 6 grilles de 5 numéros, soit ${I.sheet} grilles (${I.all.toLocaleString('fr-FR')} pour les 9 feuilles).`;
+}
+function renderBtns(){renderOpt();
+  document.getElementById('btns').innerHTML=[1,2,3,4,5,6,7,8,9].map(g=>`<button class="gb" data-g="${g}" aria-pressed="${g===cur}"><span class="n">${g}</span><span>Générer la feuille GROUPE ${g}<small>${GROUPS[g][0]}, ${GROUPS[g][1]}, ${GROUPS[g][2]}… ${GROUPS[g][9]}</small></span></button>`).join('');
+}
+function renderSheet(){
+  const g=cur,hs=blocksOf(g);
+  const sets=hs.map((h,m)=>{
+    const head=`<tr><th class="rn">#</th>${Array.from({length:NCB},(_,cb)=>`${cb?'<th class="e"></th>':''}<th colspan="5" class="lbl">${labelOf(g,m,cb)}</th>`).join('')}</tr>`;
+    let nw=0;
+    const rows=Array.from({length:NROW},(_,i)=>`<tr><td class="rn">${i+1}</td>${Array.from({length:NCB},(_,cb)=>{const six=sixOf(g,m,cb),L=rowOf(six,i),f=DRAW?L.filter(n=>DRAW.has(n)).length:0,w=f>=2;if(w)nw++;
+      return `${cb?'<td class="e"></td>':''}${L.map((n,j)=>`<td class="${(DRAW&&DRAW.has(n)?'hit':n===six[0]?'p':'')+(w?' gw':'')+(w&&j===0?' gl':'')+(w&&j===4?' gr':'')}"${w?` title="${f} bons numéros = ${PAIRS_OF[f]} paire${PAIRS_OF[f]>1?'s':''}"`:''}>${n}</td>`).join('')}`;}).join('')}</tr>`).join('');
+    return `<div class="set" id="p${m}"><h3>Bloc ${m+1}<span class="tag">groupe ${h} · noms ligne ${2+7*m}, grilles lignes ${3+7*m} à ${8+7*m}</span>${DRAW?`<span class="tag cnt">${nw} grille${nw>1?'s':''} gagnante${nw>1?'s':''}</span>`:''}</h3><div class="scroll"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div></div>`;}).join('');
+  const own=GROUPS[g];
+  document.getElementById('sheet').innerHTML=`<div class="panel"><div class="row2"><div><h2>Feuille GROUPE ${g}</h2><p class="note" style="margin:4px 0 0">8 blocs × 20 ensembles × 6 grilles = ${optInfo().sheet} grilles de 5 numéros, comme dans le fichier Excel (le premier bloc : noms en ligne 2, grilles en A3:DO8). Le pivot est en couleur. Chaque ensemble porte son nom, par exemple « bloc 1_pivot 10(G1-G2) » : bloc 1, pivot 10, groupe 1 avec le groupe 2.</p></div>
+    <div><button class="act" id="copy">Copier pour Excel</button><span class="toast" id="toast" role="status"></span></div></div>
+    <div class="eyebrow" style="margin-top:14px">Les 10 pivots du groupe ${g}</div>
+    <div class="nums">${own.map(n=>`<span class="${DRAW&&DRAW.has(n)?'hit':'own'}">${n}</span>`).join('')}</div>
+    ${summary(g)}
+    <div class="pivots" aria-label="Aller au bloc">${hs.map((h,m)=>`<a href="#p${m}" data-p="${m}">Bloc ${m+1}</a>`).join('')}</div>
+    <textarea id="tsv" hidden readonly aria-label="Texte à copier"></textarea></div>${sets}`;
+  renderGains();
+}
+const PAIRS_OF={5:10,4:6,3:3,2:1};        // 5 bons = 10 paires, 4 bons = 6, 3 bons = 3, 2 bons = 1
+function evalSheet(g){
+  const c={5:0,4:0,3:0,2:0};
+  for(let m=0;m<NBLOC;m++)for(let cb=0;cb<NCB;cb++){const six=sixOf(g,m,cb);for(let i=0;i<NROW;i++){let f=0;for(const x of rowOf(six,i))if(DRAW.has(x))f++;if(f>=2)c[f]++;}}
+  const pairs=c[5]*10+c[4]*6+c[3]*3+c[2]*1;
+  return {c,pairs,grids:c[5]+c[4]+c[3]+c[2]};
+}
+function renderGains(){
+  const el=document.getElementById('gains');
+  if(!DRAW){el.innerHTML='<h2>Vérification des gains</h2><p class="note" style="margin:4px 0 0">Saisissez les 5 numéros du tirage officiel : les grilles gagnantes et leurs paires apparaîtront ici pour les 9 feuilles.</p>';return;}
+  const rows=[1,2,3,4,5,6,7,8,9].map(g=>{const r=evalSheet(g);
+    return `<tr class="row${g===cur?' cur':''}" data-gr="${g}"><td>GROUPE ${g}</td><td>${r.c[5]}</td><td>${r.c[4]}</td><td>${r.c[3]}</td><td>${r.c[2]}</td><td><b>${r.grids}</b></td><td><b>${r.pairs}</b></td></tr>`;}).join('');
+  const T=[1,2,3,4,5,6,7,8,9].map(evalSheet),sumG=T.reduce((a,r)=>a+r.grids,0),sumP=T.reduce((a,r)=>a+r.pairs,0);
+  el.innerHTML=`<div class="row2"><div><h2>Vérification des gains</h2><p class="note" style="margin:4px 0 0">Tirage ${[...DRAW].map(n=>String(n).padStart(2,'0')).join(' ')} : une grille gagne une paire pour chaque couple de numéros du tirage qu'elle contient.</p></div><span class="legend"><i></i>grille gagnante</span></div>
+    <div class="scroll" style="margin-top:12px"><table class="gt"><thead><tr><th>Feuille</th><th>5 bons<small>10 paires</small></th><th>4 bons<small>6 paires</small></th><th>3 bons<small>3 paires</small></th><th>2 bons<small>1 paire</small></th><th>Grilles gagnantes</th><th>Total paires</th></tr></thead>
+    <tbody>${rows}<tr><td><b>Les 9 feuilles</b></td><td colspan="4"></td><td><b>${sumG}</b></td><td><b>${sumP}</b></td></tr></tbody></table></div>`;
+}
+function summary(g){
+  if(!DRAW)return '<p class="note" style="margin-top:12px">Saisissez le tirage officiel ci-dessus pour repérer ses numéros dans les grilles.</p>';
+  const r=evalSheet(g);
+  return `<div class="sum" aria-label="Grilles gagnantes de cette feuille">${[5,4,3,2].map(k=>`<span>${r.c[k]} grille${r.c[k]>1?'s':''} à ${k} bons = ${r.c[k]*PAIRS_OF[k]} paire${r.c[k]*PAIRS_OF[k]>1?'s':''}</span>`).join('')}<span><b>Total : ${r.pairs} paire${r.pairs>1?'s':''}</b></span></div>`;
+}
+function tsv(g){return sheetMatrix(g).map(r=>{let e=r.length;while(e>0&&r[e-1]===null)e--;return r.slice(0,e).map(v=>v===null?'':v).join('\t');}).join('\n');}
+document.addEventListener('click',e=>{
+  const gr=e.target.closest('tr[data-gr]');
+  if(gr){cur=+gr.dataset.gr;renderBtns();renderSheet();window.scrollTo({top:document.getElementById('sheet').offsetTop-10});return;}
+  const b=e.target.closest('.gb');
+  if(b){cur=+b.dataset.g;renderBtns();renderSheet();window.scrollTo({top:document.getElementById('sheet').offsetTop-10});return;}
+  const a=e.target.closest('.pivots a');
+  if(a){e.preventDefault();const el=document.getElementById('p'+a.dataset.p);if(el)el.scrollIntoView({block:'start'});return;}
+  if(e.target.id==='copy'){
+    const text=tsv(cur),toast=document.getElementById('toast'),ta=document.getElementById('tsv');
+    const fallback=()=>{ta.hidden=false;ta.value=text;ta.focus();ta.select();toast.textContent='Texte sélectionné : faites Copier (Ctrl+C ou Cmd+C), puis collez en A1 dans Excel.';};
+    try{navigator.clipboard.writeText(text).then(()=>{toast.textContent='Copié. Collez en A1 dans une feuille Excel vide.';ta.hidden=true;},fallback);}catch(err){fallback();}
+  }
+});
+// ---- Mémoire : compteur des blocs (un bloc sort quand au moins une de ses grilles est gagnante pour le tirage enregistré)
+const BASE=[["N°1298",[73,11,3,87,52]],["N°1299",[25,70,21,11,83]],["N°1300",[66,5,81,14,45]],["N°1301",[65,57,47,77,27]],["N°1302",[69,37,52,26,85]],["N°1303",[29,64,25,15,34]],["N°1304",[20,8,58,82,47]],["N°1305",[15,86,74,62,78]],["N°1306",[90,88,24,47,51]],["N°1307",[24,3,25,73,85]],["N°1308",[72,48,52,82,90]],["N°1309",[40,29,80,47,68]],["N°1310",[36,6,48,10,42]],["N°1311",[22,63,32,12,71]],["N°1312",[86,89,68,10,46]],["N°1313",[87,6,40,10,20]],["N°1314",[1,15,72,35,83]],["N°1315",[55,4,15,32,58]],["N°1316",[10,84,33,88,54]],["N°1317",[89,79,67,27,59]],["N°1318",[72,78,26,3,4]],["N°1319",[89,52,75,86,44]],["N°1320",[85,22,7,10,83]],["N°1321",[50,56,6,21,13]],["N°1322",[60,40,30,59,41]],["N°1323",[68,72,19,56,44]],["N°1324",[60,85,87,14,17]],["N°1325",[4,28,10,80,85]],["N°1326",[86,48,64,18,57]],["N°1327",[70,20,33,75,17]],["N°1328",[64,89,30,67,15]],["N°1329",[75,41,50,36,52]],["N°1330",[56,80,54,31,3]],["N°1331",[47,10,87,80,28]],["N°1332",[60,46,7,89,18]],["N°1333",[38,57,35,53,83]],["N°1334",[82,60,26,35,79]],["N°1335",[75,71,34,68,88]],["N°1336",[13,77,78,20,81]],["N°1337",[63,17,26,43,11]],["N°1338",[8,48,7,45,43]],["N°1339",[44,27,26,24,40]],["N°1340",[2,19,86,34,25]],["N°1341",[32,14,90,29,42]],["N°1342",[30,1,39,29,73]],["N°1343",[26,1,34,61,53]],["N°1344",[1,46,15,43,6]],["N°1345",[12,49,25,77,80]],["N°1346",[22,45,18,90,27]]];   // LOTO Diamant 2026 : N°1298 à N°1346
+let MEM=[];try{const raw=localStorage.getItem('tsome9-memoire-v1');MEM=raw===null?BASE.map(([label,n],i)=>({label,n:n.slice(),t:i})):(JSON.parse(raw)||[]);if(raw===null)localStorage.setItem('tsome9-memoire-v1',JSON.stringify(MEM));}catch(e){MEM=BASE.map(([label,n],i)=>({label,n:n.slice(),t:i}));}
+const saveMem=()=>{try{localStorage.setItem('tsome9-memoire-v1',JSON.stringify(MEM));}catch(e){}};
+let lastSavedKey=MEM.length?MEM[MEM.length-1].n.slice().sort((a,b)=>a-b).join('-'):null;
+let confirmClear=false;
+function counts(){const c=Array(91).fill(0),last=Array(91).fill(-1);MEM.forEach((d,i)=>d.n.forEach(n=>{c[n]++;last[n]=i;}));return {c,last};}
+const keyOf=s=>s?[...s].sort((a,b)=>a-b).join('-'):null;
+const pad=n=>String(n).padStart(2,'0');
+function updateSave(){
+  const b=document.getElementById('savebtn');if(!b)return;
+  if(!DRAW){b.disabled=true;b.textContent='Enregistrer le tirage';}
+  else if(keyOf(DRAW)===lastSavedKey){b.disabled=true;b.textContent='Tirage enregistré';}
+  else{b.disabled=false;b.textContent='Enregistrer le tirage';}
+}
+let cmetric='sorties';                          // 'sorties' | 'cumul' | 'cours'
+const WCACHE={};
+function pivotWins(draw){                         // grilles gagnantes (2 bons numéros ou plus) de chaque pivot, sur ses 96 grilles
+  const key=[...draw].sort((a,b)=>a-b).join('-');if(WCACHE[key])return WCACHE[key];
+  const s=new Set(draw),w=Array(91).fill(0);
+  for(let g=1;g<=9;g++)for(let m=0;m<NBLOC;m++)for(let cb=0;cb<NCB;cb++){const six=sixOf(g,m,cb);for(let i=0;i<NROW;i++){let f=0;for(const x of rowOf(six,i))if(s.has(x))f++;if(f>=2)w[six[0]]++;}}
+  return WCACHE[key]=w;
+}
+const BCACHE={};
+function blocWins(draw){                          // grilles gagnantes (2 bons numéros ou plus) de chaque bloc : w[groupe][bloc], sur 120 grilles par bloc
+  const key=[...draw].sort((a,b)=>a-b).join('-');if(BCACHE[key])return BCACHE[key];
+  const s=new Set(draw),w=Array.from({length:10},()=>Array(NBLOC).fill(0));
+  for(let g=1;g<=9;g++)for(let m=0;m<NBLOC;m++)for(let cb=0;cb<NCB;cb++){const six=sixOf(g,m,cb);for(let i=0;i<NROW;i++){let f=0;for(const x of rowOf(six,i))if(s.has(x))f++;if(f>=2)w[g][m]++;}}
+  return BCACHE[key]=w;
+}
+function blocStats(){                             // sor : nombre de tirages où le bloc est sorti (au moins une grille gagnante) ; cum : total de ses grilles gagnantes
+  const mk=()=>Array.from({length:10},()=>Array(NBLOC).fill(0)),sor=mk(),cum=mk();
+  MEM.forEach(d=>{const w=blocWins(d.n);for(let g=1;g<=9;g++)for(let m=0;m<NBLOC;m++){cum[g][m]+=w[g][m];if(w[g][m]>0)sor[g][m]++;}});
+  return {sor,cum};
+}
+function renderCounter(){
+  const el=document.getElementById('counter');const N=MEM.length,m=cmetric;
+  const V=m==='sorties'?blocStats().sor:m==='cumul'?blocStats().cum:(DRAW?blocWins(DRAW):Array.from({length:10},()=>Array(NBLOC).fill(0)));
+  let max=1,total=0,zero=0,best={v:0,g:0,b:0};
+  for(let g=1;g<=9;g++)for(let b=0;b<NBLOC;b++){const k=V[g][b];if(k>max)max=k;total+=k;if(k===0)zero++;if(k>best.v)best={v:k,g,b};}
+  const plural=(k,w)=>k+' '+w+(k>1?'s':'');
+  const rows=[1,2,3,4,5,6,7,8,9].map(g=>{
+    const hs=blocksOf(g),tot=V[g].slice(0,NBLOC).reduce((a,v)=>a+v,0);
+    return `<tr><th scope="row">GROUPE ${g}</th>${hs.map((h,b)=>{const k=V[g][b];
+      const tip=m==='sorties'?`Groupe ${g}, bloc ${b+1} (avec le groupe ${h}) : sorti ${plural(k,'fois')} sur ${N} tirage${N>1?'s':''}`:`Groupe ${g}, bloc ${b+1} (avec le groupe ${h}) : ${plural(k,'grille')} gagnante${k>1?'s':''} sur ${m==='cumul'?120*N:120}`;
+      return `<td class="cc" title="${tip}"><b>G${g}-G${h}</b><span class="odo ${k?'':'z'}${k&&k===max?' top':''}">${k}</span></td>`;}).join('')}<td class="tt"><span class="odo tot${tot?'':' z'}">${tot}</span></td></tr>`;}).join('');
+  const hist=N?MEM.slice().reverse().map((d,ri)=>{const i=N-1-ri;const w=blocWins(d.n);let t=0;for(let g=1;g<=9;g++)for(let b=0;b<NBLOC;b++)t+=w[g][b];return `<div class="r"><span class="lb">${esc(d.label)}</span><span>${d.n.map(pad).join(' ')}</span><span>${t} grille${t>1?'s':''} gagnante${t>1?'s':''}</span><span class="d">${new Date(d.t).toLocaleDateString('fr-FR')}</span><button class="sm" data-del="${i}" aria-label="Supprimer ${esc(d.label)}">Supprimer</button></div>`;}).join(''):'';
+  const T={sorties:['Bloc le plus sorti','Blocs jamais sortis','Un bloc « sort » quand au moins une de ses 120 grilles est gagnante (2 bons numéros ou plus) pour le tirage. Chaque tirage enregistré ajoute 1 au compteur des blocs sortis.','nombre de tirages où le bloc est sorti'],
+           cumul:['Bloc en tête','Blocs sans grille gagnante','Pour chaque bloc : total, sur tous les tirages enregistrés, de ses grilles gagnantes (2 bons numéros ou plus, sur 120 grilles par tirage).','grilles gagnantes cumulées'],
+           cours:['Bloc en tête','Blocs sans grille gagnante','Pour chaque bloc : nombre de ses 120 grilles gagnantes (2 bons numéros ou plus) pour le tirage saisi ci-dessus.','grilles gagnantes du tirage saisi']}[m];
+  const seg=[['sorties','Sortie de bloc par groupe'],['cumul','Grilles gagnantes · cumul'],['cours','Grilles gagnantes · tirage saisi']].map(([k,l])=>`<button class="sm" data-act2="cm" data-m="${k}" aria-pressed="${m===k}">${l}</button>`).join('');
+  const t1=m==='sorties'?['Tirages enregistrés',N]:['Grilles gagnantes (total)',total];
+  const bestTxt=best.v?'G'+best.g+' · bloc '+(best.b+1)+' · '+best.v+(m==='sorties'?' fois':' grille'+(best.v>1?'s':'')):'-';
+  const nz=((m==='cours'&&!DRAW)||(m!=='cours'&&!N))?9*NBLOC:zero;
+  el.innerHTML=`<div class="row2"><div><h2>Compteur des blocs</h2><p class="note" style="margin:4px 0 0">${T[2]} La mémoire reste dans ce navigateur.</p></div>
+    <div>${confirmClear?`<span class="note">Effacer toute la mémoire ? </span><button class="sm danger" data-act2="clearyes">Oui, effacer</button> <button class="sm" data-act2="clearno">Annuler</button>`:`<button class="sm" data-act2="clearask"${N?'':' disabled'}>Tout effacer</button>`}</div></div>
+    <div class="seg" role="group" aria-label="Type de compteur">${seg}</div>
+    <div class="tiles"><div class="tile"><div class="l">${t1[0]}</div><div class="v">${t1[1]}</div></div>
+      <div class="tile"><div class="l">${T[0]}</div><div class="v">${bestTxt}</div></div>
+      <div class="tile"><div class="l">${T[1]}</div><div class="v">${nz} / ${9*NBLOC}</div></div>
+      ${m==='sorties'?'':`<div class="tile"><div class="l">Tirages enregistrés</div><div class="v">${N}</div></div>`}</div>
+    ${m==='cours'&&!DRAW?'<p class="note" style="margin-top:12px">Saisissez les 5 numéros du tirage officiel pour voir les grilles gagnantes de chaque bloc.</p>':''}
+    <div class="scroll" style="margin-top:12px"><table class="cn"><thead><tr><th>Groupe</th><th colspan="${NBLOC}">Les 8 blocs du groupe (G1-G2 = groupe de la feuille - groupe associé) : ${T[3]}</th><th style="text-align:right">Total</th></tr><tr><th></th>${Array.from({length:NBLOC},(_,b)=>`<th style="text-align:center">Bloc ${b+1}</th>`).join('')}<th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${N?`<div class="eyebrow" style="margin-top:14px">Tirages enregistrés</div><div class="hist">${hist}</div>`:'<p class="note" style="margin-top:12px">Aucun tirage enregistré. Saisissez le tirage officiel puis touchez « Enregistrer le tirage ».</p>'}`;
+}
+// ---- Analyse des numéros : écart, fréquence, chauds, froids, prédiction (d'après les tirages enregistrés)
+let smetric='ecart',swin=10;
+const EXPECTED_GAP=18;                           // 90 numéros / 5 tirés : un numéro sort en moyenne tous les 18 tirages
+function numStats(draws,W){
+  const N=draws.length,c=Array(91).fill(0),last=Array(91).fill(-1),win=Array(91).fill(0);
+  draws.forEach((d,i)=>d.n.forEach(n=>{c[n]++;last[n]=i;if(i>=N-W)win[n]++;}));
+  const gap=Array(91).fill(0);for(let n=1;n<=90;n++)gap[n]=last[n]<0?N:N-1-last[n];
+  return {N,c,last,win,gap};
+}
+function pctRank(arr){                            // rang en centile (0 à 1) de chaque numéro, ex aequo = rang moyen
+  const idx=Array.from({length:90},(_,i)=>i+1).sort((a,b)=>arr[a]-arr[b]),r=Array(91).fill(0);
+  for(let i=0;i<90;){let j=i;while(j+1<90&&arr[idx[j+1]]===arr[idx[i]])j++;const v=(i+j)/2/89;for(let k=i;k<=j;k++)r[idx[k]]=v;i=j+1;}
+  return r;
+}
+function scoreAll(draws,W){                       // note de 0 à 100 : fréquence 35 %, chaleur récente 40 %, retard 25 %
+  const S=numStats(draws,W),rf=pctRank(S.c),rh=pctRank(S.win),rg=pctRank(S.gap);
+  const sc=Array(91).fill(0);for(let n=1;n<=90;n++)sc[n]=Math.round(100*(0.35*rf[n]+0.40*rh[n]+0.25*rg[n]));
+  return {S,sc};
+}
+function topList(vals,cmp,k){return Array.from({length:90},(_,i)=>i+1).sort((a,b)=>cmp(a,b)||a-b).slice(0,k);}
+function backtest(draws,W){
+  let t=0,hits=0,any=0;
+  for(let i=6;i<draws.length;i++){
+    const {sc,S}=scoreAll(draws.slice(0,i),W);
+    const top=topList(sc,(a,b)=>sc[b]-sc[a]||S.gap[b]-S.gap[a],5),set=new Set(draws[i].n);
+    const h=top.filter(n=>set.has(n)).length;t++;hits+=h;if(h>0)any++;
+  }
+  return {t,avg:t?hits/t:0,any};
+}
+function renderStats(){
+  const el=document.getElementById('stats');if(!el)return;
+  const N=MEM.length,m=smetric,W=swin;
+  const tabs=[['ecart','Écart'],['freq','Fréquence'],['chaud','Chauds'],['froid','Froids'],['pred','Prédiction']].map(([k,l])=>`<button class="sm" data-act3="m" data-m="${k}" aria-pressed="${m===k}">${l}</button>`).join('');
+  const wins=[5,10,20].map(w=>`<button class="sm" data-act3="w" data-w="${w}" aria-pressed="${W===w}">${w} derniers</button>`).join('');
+  const head=`<div class="row2"><div><h2>Analyse des numéros</h2><p class="note" style="margin:4px 0 0">Calculée sur les ${N} tirage${N>1?'s':''} enregistré${N>1?'s':''} ci-dessus. Chaque numéro est aussi un pivot.</p></div></div>
+    <div class="seg" role="group" aria-label="Type d'analyse">${tabs}</div>`;
+  if(N<2){el.innerHTML=head+`<p class="note" style="margin-top:12px">Enregistrez au moins 2 tirages (bouton « Enregistrer le tirage ») pour voir l'analyse. Plus il y a de tirages, plus elle est utile.</p>`;return;}
+  const S=numStats(MEM,W),{c,win,gap,last}=S;let vals,cls,best,ranked,tiles,expl,tipf,sub='';
+  const P=m==='pred'?scoreAll(MEM,W):null;
+  if(m==='ecart'){vals=gap;ranked=topList(gap,(a,b)=>gap[b]-gap[a],10);cls=n=>ranked.includes(n)?'cold':'';
+    const avg=gap.slice(1).reduce((a,v)=>a+v,0)/90,over=gap.slice(1).filter(v=>v>EXPECTED_GAP).length,nv=c.slice(1).filter(v=>v===0).length;
+    tiles=[['Plus grand écart',gap[ranked[0]]+' · n° '+pad(ranked[0])],['Écart moyen',avg.toFixed(1)],['Au-delà de '+EXPECTED_GAP+' tirages',over+' numéros'],['Jamais sortis',nv+' / 90']];
+    expl=`Écart = nombre de tirages écoulés depuis la dernière sortie du numéro (0 = sorti au dernier tirage). Un numéro sort en moyenne tous les ${EXPECTED_GAP} tirages. En bleu : les 10 plus grands écarts.`;
+    tipf=n=>c[n]?`N° ${n} : écart ${gap[n]}, dernière sortie : ${esc(MEM[last[n]].label)}`:`N° ${n} : jamais sorti sur ${N} tirages`;}
+  else if(m==='freq'){vals=c;ranked=topList(c,(a,b)=>c[b]-c[a]||gap[a]-gap[b],10);cls=n=>ranked.includes(n)?'hot':'';
+    const avg=5*N/90;
+    tiles=[['Plus fréquent',c[ranked[0]]+' fois · n° '+pad(ranked[0])],['Fréquence moyenne',avg.toFixed(1)+' fois'],['Moins fréquent',Math.min(...c.slice(1))+' fois'],['Tirages',N]];
+    expl=`Fréquence = nombre de sorties du numéro sur tous les tirages enregistrés (pourcentage = sorties ÷ tirages). En moyenne chaque numéro sort ${avg.toFixed(1)} fois. En orange : les 10 plus fréquents.`;
+    tipf=n=>`N° ${n} : ${c[n]} sortie${c[n]>1?'s':''} sur ${N} tirages (${(100*c[n]/N).toFixed(0)} %)`;sub=n=>(100*c[n]/N).toFixed(0)+'%';}
+  else if(m==='chaud'){vals=win;ranked=topList(win,(a,b)=>win[b]-win[a]||gap[a]-gap[b],10);cls=n=>ranked.includes(n)&&win[n]>0?'hot':'';
+    const act=win.slice(1).filter(v=>v>0).length;
+    tiles=[['Numéro le plus chaud',win[ranked[0]]+' fois · n° '+pad(ranked[0])],['Sortis dans les '+Math.min(W,N)+' derniers',act+' / 90'],['Sortis 2 fois ou plus',win.slice(1).filter(v=>v>1).length+' numéros'],['Tirages',N]];
+    expl=`Chaud = numéro sorti souvent dans les ${W} derniers tirages (à égalité, le plus récent d'abord). Le chiffre est le nombre de sorties dans cette période. En orange : les 10 plus chauds.`;
+    tipf=n=>`N° ${n} : ${win[n]} sortie${win[n]>1?'s':''} dans les ${Math.min(W,N)} derniers tirages`;}
+  else if(m==='froid'){vals=gap;ranked=topList(gap,(a,b)=>win[a]-win[b]||gap[b]-gap[a],10);cls=n=>ranked.includes(n)?'cold':'';
+    const nw=win.slice(1).filter(v=>v===0).length;
+    tiles=[['Numéro le plus froid',gap[ranked[0]]+' tirages · n° '+pad(ranked[0])],['Absents des '+Math.min(W,N)+' derniers',nw+' / 90'],['Jamais sortis',c.slice(1).filter(v=>v===0).length+' / 90'],['Tirages',N]];
+    expl=`Froid = numéro absent des ${W} derniers tirages, avec le plus long écart en premier. Le chiffre est l'écart (tirages depuis la dernière sortie). En bleu : les 10 plus froids.`;
+    tipf=n=>`N° ${n} : ${win[n]} sortie dans les ${Math.min(W,N)} derniers tirages, écart ${gap[n]}`;}
+  else{const sc=P.sc;vals=sc;ranked=topList(sc,(a,b)=>sc[b]-sc[a]||gap[b]-gap[a],10);cls=n=>ranked.slice(0,5).includes(n)?'hot':'';
+    const bt=backtest(MEM,W),rnd=25/90;
+    tiles=[['Sélection du moment',ranked.slice(0,5).map(pad).join(' ')],['Note du n° '+pad(ranked[0]),sc[ranked[0]]+' / 100'],['Test sur le passé',bt.t?bt.avg.toFixed(2)+' bon / tirage':'trop peu de tirages'],['Hasard pur',rnd.toFixed(2)+' bon / tirage']];
+    expl=`Prédiction = classement des numéros par une note de 0 à 100 : fréquence 35 %, chaleur sur les ${W} derniers tirages 40 %, retard (écart) 25 %. En orange : la sélection des 5 meilleures notes.`;
+    tipf=n=>`N° ${n} : note ${sc[n]} / 100 (sorties ${c[n]}, ${win[n]} récentes, écart ${gap[n]})`;
+    sub=null;P.bt=bt;}
+  const rowsT=[1,2,3,4,5,6,7,8,9].map(g=>`<tr><th scope="row">GROUPE ${g}</th>${GROUPS[g].map(n=>`<td class="cc" title="${tipf(n)}"><b>${pad(n)}</b><span class="sv ${cls(n)}">${vals[n]}</span>${typeof sub==='function'?`<small class="sp">${sub(n)}</small>`:''}</td>`).join('')}</tr>`).join('');
+  const chips=ranked.map((n,i)=>`<span class="chip${m==='pred'&&i<5?' pick':''}" title="${tipf(n)}"><i>${i+1}</i><b>${pad(n)}</b><small>${m==='pred'?vals[n]+'/100':m==='freq'?vals[n]+' fois':m==='chaud'?vals[n]+' fois':'écart '+gap[n]}</small></span>`).join('');
+  const useW=(m==='chaud'||m==='froid'||m==='pred')?`<div class="seg" role="group" aria-label="Période récente"><span class="note" style="align-self:center">Période récente :</span>${wins}</div>`:'';
+  const warn=m==='pred'?`<div class="warn" role="note"><b>À savoir.</b> Le tirage est un hasard : à chaque tirage, les 90 numéros ont la même chance (5 sur 90). Ce classement ne fait que résumer l'historique enregistré, il ne peut pas garantir un résultat. ${P.bt.t?`Pour vérifier honnêtement : sur les ${P.bt.t} derniers tirages, la sélection de 5 numéros (calculée à chaque fois avec les tirages précédents seulement) a trouvé en moyenne ${P.bt.avg.toFixed(2)} bon numéro par tirage (au moins un bon dans ${P.bt.any} tirages), contre ${(25/90).toFixed(2)} pour le hasard pur.`:'Enregistrez au moins 7 tirages pour voir ce test sur le passé.'}</div>`:'';
+  el.innerHTML=head+useW+`<p class="note" style="margin-top:10px">${expl}</p>
+    <div class="tiles">${tiles.map(([l,v])=>`<div class="tile"><div class="l">${l}</div><div class="v sm2">${v}</div></div>`).join('')}</div>
+    <div class="eyebrow" style="margin-top:14px">${m==='pred'?'Les 10 meilleures notes (les 5 premières = sélection)':'Les 10 premiers'}</div><div class="chips">${chips}</div>${warn}
+    <div class="scroll" style="margin-top:12px"><table class="cn st"><thead><tr><th>Groupe</th><th colspan="10">Les 90 numéros : ${m==='ecart'||m==='froid'?'écart':m==='freq'?'sorties':m==='chaud'?'sorties récentes':'note sur 100'}</th></tr></thead><tbody>${rowsT}</tbody></table></div>`;
+}
+{const _rc=renderCounter;renderCounter=function(){_rc();renderStats();};}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-act3]');if(!a)return;
+  if(a.dataset.act3==='m')smetric=a.dataset.m;else if(a.dataset.act3==='w')swin=+a.dataset.w;
+  renderStats();
+});
+function saveDraw(){
+  if(!DRAW||keyOf(DRAW)===lastSavedKey)return;
+  const lab=document.getElementById('dlabel');
+  MEM.push({label:(lab.value.trim()||nextLabel()),n:[...DRAW],t:Date.now()});
+  lastSavedKey=keyOf(DRAW);saveMem();lab.value='';confirmClear=false;
+  renderCounter();updateSave();renderSheet();
+  dmsg.className='dmsg';dmsg.textContent='Tirage enregistré : '+MEM.length+' tirage'+(MEM.length>1?'s':'')+' en mémoire.';
+}
+document.getElementById('savebtn').addEventListener('click',saveDraw);
+document.addEventListener('click',e=>{
+  const d=e.target.closest('[data-del]');
+  if(d){MEM.splice(+d.dataset.del,1);saveMem();lastSavedKey=null;renderCounter();updateSave();renderSheet();return;}
+  const a=e.target.closest('[data-act2]');
+  if(!a)return;
+  if(a.dataset.act2==='cm')cmetric=a.dataset.m;
+  else if(a.dataset.act2==='clearask')confirmClear=true;
+  else if(a.dataset.act2==='clearno')confirmClear=false;
+  else if(a.dataset.act2==='clearyes'){MEM=[];saveMem();lastSavedKey=null;confirmClear=false;renderSheet();}
+  renderCounter();updateSave();
+});
+// ---- Importation de tirages (texte collé, fichier .csv/.txt, ou les tirages LOTO Diamant 2026 intégrés)
+const numOf=l=>{const m=/^N°\s*(\d+)$/i.exec(String(l).trim());return m?+m[1]:null;};
+function nextLabel(){for(let i=MEM.length-1;i>=0;i--){const k=numOf(MEM[i].label);if(k!==null)return 'N°'+(k+1);}return 'Tirage '+(MEM.length+1);}
+function parseDraws(text){
+  const out=[],errs=[];
+  text.split(/\r?\n/).forEach((raw,ln)=>{
+    let line=raw.trim();if(!line)return;
+    line=line.replace(/\b\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}\b/g,' ');            // dates ignorées
+    let label=null;const m=/N°\s*(\d+)/i.exec(line);
+    if(m){label='N°'+m[1];line=line.replace(m[0],' ');}
+    let nums=(line.match(/\d+/g)||[]).map(Number);
+    if(label===null&&nums.length===6&&nums[0]>90){label='N°'+nums[0];nums=nums.slice(1);}
+    if(nums.length!==5||nums.some(n=>n<1||n>90)||new Set(nums).size!==5){errs.push('ligne '+(ln+1)+' : « '+raw.trim().slice(0,40)+' »');return;}
+    out.push({label,n:nums});
+  });
+  return {out,errs};
+}
+function mergeDraws(list){
+  const labs=new Set(MEM.map(d=>String(d.label).trim().toLowerCase())),keys=new Set(MEM.map(d=>keyOf(d.n)));
+  let added=0,skipped=0;
+  for(const d of list){
+    const lab=d.label,k=keyOf(d.n);
+    if(lab?labs.has(lab.toLowerCase()):keys.has(k)){skipped++;continue;}
+    MEM.push({label:lab||('Import '+(MEM.length+1)),n:d.n.slice(),t:Date.now()});
+    if(lab)labs.add(lab.toLowerCase());keys.add(k);added++;
+  }
+  if(added&&MEM.every(d=>numOf(d.label)!==null))MEM.sort((a,b)=>numOf(a.label)-numOf(b.label));   // ordre chronologique par numéro de tirage
+  lastSavedKey=MEM.length?keyOf(MEM[MEM.length-1].n):null;
+  saveMem();confirmClear=false;renderCounter();updateSave();renderSheet();
+  return {added,skipped};
+}
+function impReport(r,errs){
+  const el=document.getElementById('impmsg');
+  el.className='dmsg'+(errs.length&&!r.added?' err':'');
+  el.textContent=r.added+' tirage'+(r.added>1?'s':'')+' ajouté'+(r.added>1?'s':'')+', '+r.skipped+' déjà présent'+(r.skipped>1?'s':'')+(errs.length?', '+errs.length+' ligne'+(errs.length>1?'s':'')+' refusée'+(errs.length>1?'s':'')+' ('+errs.slice(0,3).join(' ; ')+(errs.length>3?' …':'')+')':'')+'. '+MEM.length+' tirage'+(MEM.length>1?'s':'')+' en mémoire.';
+}
+document.getElementById('impbtn').addEventListener('click',()=>{
+  const ta=document.getElementById('imptxt'),{out,errs}=parseDraws(ta.value);
+  if(!out.length&&!errs.length){const el=document.getElementById('impmsg');el.className='dmsg err';el.textContent='Rien à importer : collez des tirages ou choisissez un fichier.';return;}
+  const r=mergeDraws(out);impReport(r,errs);if(!errs.length)ta.value='';
+});
+document.getElementById('impfile').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();rd.onload=()=>{document.getElementById('imptxt').value=String(rd.result||'');e.target.value='';};rd.readAsText(f);
+});
+document.getElementById('impbase').addEventListener('click',()=>{const r=mergeDraws(BASE.map(([label,n])=>({label,n:n.slice()})));impReport(r,[]);});
+// ---- Saisie du tirage officiel : 5 cases à 2 chiffres, passage automatique à la case suivante
+const cells=[0,1,2,3,4].map(i=>document.getElementById('d'+i));
+const dmsg=document.getElementById('dmsg');
+function readDraw(){
+  const vals=cells.map(c=>c.value);
+  const nums=vals.map(v=>v.length===2?+v:null);
+  const inv=nums.map(n=>n!==null&&(n<1||n>90));
+  const dup=nums.map((n,i)=>n!==null&&nums.some((m,j)=>j!==i&&m===n));
+  cells.forEach((c,i)=>{c.classList.toggle('bad',inv[i]||dup[i]);c.classList.toggle('ok',nums[i]!==null&&!inv[i]&&!dup[i]);});
+  let prev=DRAW;
+  if(nums.every(n=>n!==null)&&!inv.some(Boolean)&&!dup.some(Boolean)){DRAW=new Set(nums);dmsg.className='dmsg';dmsg.textContent='Tirage pris en compte : '+nums.map(n=>String(n).padStart(2,'0')).join(' ')+'.';}
+  else{DRAW=null;
+    if(inv.some(Boolean)){dmsg.className='dmsg err';dmsg.textContent='Chaque numéro doit être entre 01 et 90.';}
+    else if(dup.some(Boolean)){dmsg.className='dmsg err';dmsg.textContent='Un numéro apparaît deux fois : les 5 numéros doivent être différents.';}
+    else{dmsg.className='dmsg';dmsg.textContent=vals.filter(v=>v.length===2).length+' numéro(s) sur 5 saisi(s).';}}
+  try{localStorage.setItem('tsome9-tirage-officiel',JSON.stringify(vals));}catch(e){}
+  updateSave();
+  const changed=(prev&&[...prev].sort().join()!==(DRAW?[...DRAW].sort().join():''))||(!prev&&DRAW);
+  if(changed||(prev&&!DRAW)){renderSheet();renderCounter();}
+}
+function fillFrom(i,digits){          // répartit des chiffres sur les cases à partir de la case i (collage de plusieurs numéros)
+  let k=i;
+  for(let p=0;p+0<digits.length&&k<5;p+=2,k++)cells[k].value=digits.slice(p,p+2);
+  cells[Math.min(k,4)].focus();
+  const last=Math.min(k,4);if(cells[last])cells[last].select();
+}
+cells.forEach((c,i)=>{
+  c.addEventListener('input',()=>{
+    const d=c.value.replace(/\D/g,'');
+    if(d.length>2){c.value=d.slice(0,2);fillFrom(i+1,d.slice(2));}
+    else c.value=d;
+    readDraw();
+    if(c.value.length===2&&!c.classList.contains('bad')&&i<4){cells[i+1].focus();cells[i+1].select();}
+  });
+  c.addEventListener('keydown',e=>{
+    if(/^[0-9]$/.test(e.key)&&c.value.length>=2&&c.selectionStart===c.selectionEnd)c.value='';   // case pleine : le nouveau chiffre remplace le numéro
+    if(e.key==='Backspace'&&c.value===''&&i>0){e.preventDefault();cells[i-1].focus();cells[i-1].value=cells[i-1].value.slice(0,-1);readDraw();}
+    else if(e.key==='ArrowLeft'&&i>0&&c.selectionStart===0){e.preventDefault();cells[i-1].focus();}
+    else if(e.key==='ArrowRight'&&i<4&&c.selectionStart===c.value.length){e.preventDefault();cells[i+1].focus();}
+    else if((e.key===' '||e.key===','||e.key==='Enter')&&c.value.length===1){   // un seul chiffre : complète par un zéro devant
+      e.preventDefault();c.value='0'+c.value;readDraw();if(i<4){cells[i+1].focus();cells[i+1].select();}}
+    else if((e.key===' '||e.key==='Enter')&&c.value.length===2&&i<4){e.preventDefault();cells[i+1].focus();cells[i+1].select();}
+  });
+  c.addEventListener('focus',()=>c.select());
+  c.addEventListener('mouseup',e=>{if(c.value.length)e.preventDefault();});
+  c.addEventListener('paste',e=>{
+    const txt=(e.clipboardData||window.clipboardData).getData('text');
+    const parts=txt.split(/[^0-9]+/).filter(Boolean);
+    if(parts.length>1||txt.replace(/\D/g,'').length>2){
+      e.preventDefault();
+      const digits=parts.length>1?parts.map(p=>p.padStart(2,'0').slice(-2)).join(''):txt.replace(/\D/g,'');
+      fillFrom(i,digits);readDraw();}
+  });
+});
+document.getElementById('clear').addEventListener('click',()=>{cells.forEach(c=>{c.value='';c.classList.remove('ok','bad');});readDraw();cells[0].focus();});
+try{const sv=JSON.parse(localStorage.getItem('tsome9-tirage-officiel')||'null');if(Array.isArray(sv)&&sv.length===5)sv.forEach((v,i)=>{cells[i].value=String(v||'').replace(/\D/g,'').slice(0,2);});}catch(e){}
+readDraw();
+renderCounter();
+renderBtns();renderSheet();
+</script>
+
+<script>
+// ---- Bilan sur les grilles du fichier TABLEAU_GRILLES_MODULO9, sur les tirages en mémoire, carnet de mises et budget
+(function(){
+const el=document.getElementById('m9');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('fr-FR')+' F';
+const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r;};
+const P=[0,1,2,3,4,5].map(k=>C(5,k)*C(85,5-k)/C(90,5));
+const KB='tsome9-bareme-v2',KC='tsome9-carnet-v2',KG='tsome9-budget-v1',KD='tsome9-budtirage-v1';
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+let B=Object.assign({p:100,2:2500,3:7500,4:15000,5:25000},ld(KB,{}));
+let CAR=ld(KC,[]);if(!Array.isArray(CAR))CAR=[];
+let BUD=Math.max(0,+ld(KG,0)||0),BUDD=Math.max(0,+ld(KD,0)||0);
+const sel=new Set();let selG=1;
+const blocCache={};
+function blocGrids(g,m){const k=g+'-'+m;if(blocCache[k])return blocCache[k];const out=[];for(let cb=0;cb<NCB;cb++)for(let e=0;e<6;e++)out.push(rowOf(sixOf(g,m,cb),e));return blocCache[k]=out;}
+let scope=1,dedupe=false,labelTxt='',msg='',msgErr=false;
+const cache={};
+function gridsFor(sc,dd){
+  const key=sc+':'+dd;if(cache[key])return cache[key];
+  const gs=sc==='all'?[1,2,3,4,5,6,7,8,9]:[+sc],out=[],seen=new Set();
+  for(const g of gs)for(let m=0;m<NBLOC;m++)for(let cb=0;cb<NCB;cb++)for(let e=0;e<6;e++){
+    const gr=rowOf(sixOf(g,m,cb),e);
+    if(dd){const k=gr.join(',');if(seen.has(k))continue;seen.add(k);}
+    out.push(gr);
+  }
+  return cache[key]=out;
+}
+function evalDraw(gs,d){const s=new Set(d),c=[0,0,0,0,0,0];for(const g of gs){let k=0;for(let i=0;i<5;i++)if(s.has(g[i]))k++;c[k]++;}return c;}
+const gainOf=c=>c[2]*B[2]+c[3]*B[3]+c[4]*B[4]+c[5]*B[5];
+const scopeName=sc=>sc==='all'?'Tous les groupes':'GROUPE '+sc;
+const sgn=n=>n<0?'color:var(--bad)':n>0?'color:var(--pivot)':'';
+function build(){
+  const btns=[1,2,3,4,5,6,7,8,9].map(g=>`<button class="sm" type="button" data-sc="${g}">GROUPE ${g}</button>`).join('')+'<button class="sm" type="button" data-sc="all">Tous</button>';
+  el.innerHTML=`<h2>Bilan, carnet de mises et budget</h2>
+  <p class="note" style="margin:4px 0 0">Les 8 640 grilles du fichier TABLEAU_GRILLES_MODULO9 (960 par groupe). Choisissez ce que vous jouez : l'application calcule le coût, les gains sur les tirages en mémoire et le solde réel.</p>
+  <div class="seg" id="m9sc">${btns}</div>
+  <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px"><input type="checkbox" id="m9dd"> Jouer chaque grille une seule fois (retirer les doublons du fichier)</label>
+  <div class="savebar">
+    <div class="f" style="flex:1 1 90px"><label for="m9p">Prix d'une grille (F)</label><input id="m9p" data-k="p" type="number" inputmode="numeric" min="1" step="50"></div>
+    <div class="f" style="flex:1 1 90px"><label for="m92">Gain 2 bons (F)</label><input id="m92" data-k="2" type="number" inputmode="numeric" min="0" step="100"></div>
+    <div class="f" style="flex:1 1 90px"><label for="m93">Gain 3 bons (F)</label><input id="m93" data-k="3" type="number" inputmode="numeric" min="0" step="100"></div>
+    <div class="f" style="flex:1 1 90px"><label for="m94">Gain 4 bons (F)</label><input id="m94" data-k="4" type="number" inputmode="numeric" min="0" step="100"></div>
+    <div class="f" style="flex:1 1 90px"><label for="m95">Gain 5 bons (F)</label><input id="m95" data-k="5" type="number" inputmode="numeric" min="0" step="100"></div>
+  </div>
+  <div id="m9warn"></div>
+  <h3 style="margin-top:18px">Bilan sur les tirages en mémoire</h3>
+  <div class="tiles" id="m9tiles"></div>
+  <div id="m9tab"></div>
+  <h3 style="margin-top:18px">Carnet de mises par bloc et par tirage</h3>
+  <p class="note" style="margin:4px 0 0">Indiquez le tirage, choisissez un groupe, puis cochez les blocs que vous jouez : un bloc = 120 grilles. Quand le tirage est en mémoire, le gain et le solde de chaque bloc se calculent tout seuls.</p>
+  <div class="savebar">
+    <div class="f" style="flex:1 1 120px"><label for="m9lab">Tirage</label><input id="m9lab" type="text" autocomplete="off" placeholder="N°1347"></div>
+    <div class="f" style="flex:1 1 150px"><label for="m9bdt">Budget maximum par tirage (F, 0 = aucun)</label><input id="m9bdt" type="number" inputmode="numeric" min="0" step="1000"></div>
+    <div class="f" style="flex:1 1 150px"><label for="m9bud">Budget maximum total (F, 0 = aucun)</label><input id="m9bud" type="number" inputmode="numeric" min="0" step="1000"></div>
+  </div>
+  <div class="eyebrow" style="margin-top:12px">1. Groupe</div>
+  <div class="seg" id="m9cg">${[1,2,3,4,5,6,7,8,9].map(g=>`<button class="sm" type="button" data-cg="${g}">GROUPE ${g}</button>`).join('')}</div>
+  <div class="eyebrow" style="margin-top:12px">2. Blocs du groupe choisi</div>
+  <div class="seg" id="m9cb">${[0,1,2,3,4,5,6,7].map(m=>`<button class="sm" type="button" data-cb="${m}">Bloc ${m+1}</button>`).join('')}<button class="sm" type="button" id="m9cball">Tous</button><button class="sm" type="button" id="m9cbno">Aucun</button></div>
+  <div class="note" id="m9sel" style="margin-top:10px"></div>
+  <div class="savebar"><button class="act" id="m9save" type="button"></button></div>
+  <div class="dmsg" id="m9msg" role="status"></div>
+  <div id="m9bar"></div>
+  <div id="m9car"></div>`;
+  el.querySelector('#m9dd').checked=dedupe;
+  for(const k of ['p',2,3,4,5])el.querySelector('[data-k="'+k+'"]').value=B[k];
+  el.querySelector('#m9bud').value=BUD||0;
+  el.querySelector('#m9bdt').value=BUDD||0;
+  el.querySelector('#m9lab').value=labelTxt;
+}
+function update(){
+  if(!el.firstChild)return;
+  el.querySelectorAll('#m9sc button').forEach(b=>b.setAttribute('aria-pressed',String(String(scope)===b.dataset.sc)));
+  const gs=gridsFor(scope,dedupe),ng=gs.length,cost=ng*B.p;
+  const rows=MEM.map(d=>{const c=evalDraw(gs,d.n);return {label:d.label,c,g:gainOf(c)};});
+  const N=rows.length,mis=N*cost,gain=rows.reduce((a,r)=>a+r.g,0),net=gain-mis;
+  const E=[2,3,4,5].reduce((a,k)=>a+P[k]*B[k],0),rtpExp=B.p>0?E/B.p*100:0,rtp=mis>0?gain/mis*100:0;
+  el.querySelector('#m9warn').innerHTML=(B[3]+B[4]+B[5]===0)?'<div class="warn">Les gains des 3, 4 et 5 bons ne sont pas renseignés : ils comptent pour 0 F. Le bilan est donc pessimiste tant que vous ne les avez pas saisis ci-dessus.</div>':'';
+  el.querySelector('#m9tiles').innerHTML=
+   `<div class="tile"><div class="l">Grilles jouées</div><div class="v">${ng.toLocaleString('fr-FR')}</div></div>
+    <div class="tile"><div class="l">Coût par tirage</div><div class="v sm2">${fmt(cost)}</div></div>
+    <div class="tile"><div class="l">Misé (${N} tirage${N>1?'s':''})</div><div class="v sm2">${fmt(mis)}</div></div>
+    <div class="tile"><div class="l">Gagné</div><div class="v sm2">${fmt(gain)}</div></div>
+    <div class="tile"><div class="l">Solde</div><div class="v sm2" style="${sgn(net)}">${fmt(net)}</div></div>
+    <div class="tile"><div class="l">Rendement réel</div><div class="v sm2">${rtp.toFixed(1).replace('.',',')} %</div></div>
+    <div class="tile"><div class="l">Rendement attendu au hasard</div><div class="v sm2">${rtpExp.toFixed(1).replace('.',',')} %</div></div>`;
+  const last=rows.slice(-12).reverse();
+  el.querySelector('#m9tab').innerHTML=N?`<p class="note" style="margin-top:12px">Un rendement de 100 % veut dire « je récupère exactement ma mise ». En dessous, c'est une perte.</p><div class="scroll"><table class="m9t"><thead><tr><th>Tirage</th><th>2 bons</th><th>3 bons</th><th>4 bons</th><th>5 bons</th><th>Gain</th><th>Solde</th></tr></thead><tbody>${last.map(r=>`<tr><td>${esc(r.label)}</td><td>${r.c[2]}</td><td>${r.c[3]}</td><td>${r.c[4]}</td><td>${r.c[5]}</td><td>${fmt(r.g)}</td><td style="${sgn(r.g-cost)}">${fmt(r.g-cost)}</td></tr>`).join('')}</tbody></table></div>${N>12?`<p class="note">12 derniers tirages sur ${N}.</p>`:''}`:'<p class="note" style="margin-top:12px">Aucun tirage en mémoire : importez des tirages pour voir le bilan.</p>';
+  // carnet par tirage et par bloc
+  const byLab=new Map(MEM.map(d=>[String(d.label).trim().toLowerCase(),d]));
+  const groups=[],idx=new Map();
+  CAR.forEach((e,i)=>{const k=e.label.trim().toLowerCase();if(!idx.has(k)){idx.set(k,groups.length);groups.push({label:e.label,items:[],d:byLab.get(k)||null});}groups[idx.get(k)].items.push({e,i});});
+  let engaged=0,gTot=0,gKnown=0;
+  groups.forEach(G=>{G.mise=0;G.gain=G.d?0:null;G.items.forEach(it=>{G.mise+=it.e.mise;if(G.d){it.c=evalDraw(blocGrids(it.e.g,it.e.m),G.d.n);it.gain=gainOf(it.c);G.gain+=it.gain;}else{it.c=null;it.gain=null;}});engaged+=G.mise;if(G.d){gTot+=G.gain;gKnown+=G.mise;}});
+  el.querySelectorAll('#m9cg button').forEach(b=>{const g=+b.dataset.cg,n=[...sel].filter(k=>k.startsWith(g+'-')).length;b.setAttribute('aria-pressed',String(g===selG));b.textContent='GROUPE '+g+(n?' · '+n:'');});
+  el.querySelectorAll('#m9cb [data-cb]').forEach(b=>b.setAttribute('aria-pressed',String(sel.has(selG+'-'+b.dataset.cb))));
+  const unit=NCB*6*B.p,nb=sel.size,names=[...sel].map(k=>k.split('-').map(Number)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(([g,m])=>'bloc '+(m+1)+'(G'+g+'-G'+blocksOf(g)[m]+')');
+  el.querySelector('#m9sel').innerHTML=nb?`<b>${nb} bloc${nb>1?'s':''} choisi${nb>1?'s':''}</b> : ${names.join(', ')}<br>${(nb*NCB*6).toLocaleString('fr-FR')} grilles · ${fmt(nb*unit)} (un bloc = 120 grilles = ${fmt(unit)})`:`Aucun bloc choisi. Un bloc = 120 grilles = ${fmt(unit)}.`;
+  const sb=el.querySelector('#m9save');sb.disabled=!nb;sb.textContent=nb?'Enregistrer la mise : '+nb+' bloc'+(nb>1?'s':'')+' · '+fmt(nb*unit):'Enregistrer la mise';
+  el.querySelector('#m9lab').placeholder=nextLabel();
+  const pct=BUD>0?Math.min(100,engaged/BUD*100):0;
+  el.querySelector('#m9bar').innerHTML=`<div style="margin-top:10px;font-size:13px">${BUD>0?`Engagé au total : <b>${fmt(engaged)}</b> sur ${fmt(BUD)} (reste ${fmt(Math.max(0,BUD-engaged))})`:`Engagé au total : <b>${fmt(engaged)}</b> (aucun budget total fixé)`}</div>${BUD>0?`<div style="height:8px;border-radius:4px;background:var(--surface2);margin-top:6px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${pct>=90?'var(--bad)':'var(--pivot)'}"></div></div>`:''}`;
+  const card=G=>{
+    const tp=BUDD>0?Math.min(100,G.mise/BUDD*100):0;
+    const tot=G.d?G.gain-G.mise:null;
+    return `<div class="set" style="margin-top:14px"><h3>${esc(G.label)}<span class="tag">${G.d?'tirage connu':'en attente du tirage'}</span><span class="tag cnt">misé ${fmt(G.mise)}</span>${G.d?`<span class="tag cnt">gagné ${fmt(G.gain)}</span><span class="tag cnt">solde ${fmt(tot)}</span>`:''}</h3>
+    ${BUDD>0?`<div style="font-size:13px;margin:4px 0">Budget de ce tirage : <b>${fmt(G.mise)}</b> sur ${fmt(BUDD)} (reste ${fmt(Math.max(0,BUDD-G.mise))})</div><div style="height:6px;border-radius:3px;background:var(--surface2);overflow:hidden"><div style="height:100%;width:${tp}%;background:${tp>=90?'var(--bad)':'var(--pivot)'}"></div></div>`:''}
+    <div class="scroll"><table class="m9t"><thead><tr><th>Bloc joué</th><th>Mise</th><th>2 bons</th><th>3 bons</th><th>4 bons</th><th>5 bons</th><th>Gain</th><th>Solde</th><th></th></tr></thead><tbody>${G.items.map(({e,i,c,gain})=>`<tr><td>bloc ${e.m+1}(G${e.g}-G${blocksOf(e.g)[e.m]}) <small>· GROUPE ${e.g}</small></td><td>${fmt(e.mise)}</td>${c?`<td>${c[2]}</td><td>${c[3]}</td><td>${c[4]}</td><td>${c[5]}</td>`:'<td colspan="4" style="text-align:center">en attente</td>'}<td>${gain===null?'':fmt(gain)}</td><td style="${gain===null?'':sgn(gain-e.mise)}">${gain===null?'':fmt(gain-e.mise)}</td><td><button class="sm" type="button" data-del="${i}" aria-label="Supprimer ce bloc">✕</button></td></tr>`).join('')}
+    <tr><td><b>Total du tirage</b></td><td><b>${fmt(G.mise)}</b></td><td colspan="4"></td><td><b>${G.d?fmt(G.gain):''}</b></td><td style="${tot===null?'':sgn(tot)}"><b>${tot===null?'':fmt(tot)}</b></td><td></td></tr></tbody></table></div>
+    <div class="seg"><button class="alt sm" type="button" data-dl="${esc(G.label.trim().toLowerCase())}">Supprimer ce tirage du carnet</button></div></div>`;};
+  el.querySelector('#m9car').innerHTML=groups.length?`<div class="tiles" style="margin-top:12px"><div class="tile"><div class="l">Misé (carnet)</div><div class="v sm2">${fmt(engaged)}</div></div><div class="tile"><div class="l">Gagné (tirages connus)</div><div class="v sm2">${fmt(gTot)}</div></div><div class="tile"><div class="l">Solde (tirages connus)</div><div class="v sm2" style="${sgn(gTot-gKnown)}">${fmt(gTot-gKnown)}</div></div></div>${groups.slice().reverse().map(card).join('')}`:'';
+  const m=el.querySelector('#m9msg');m.className='dmsg'+(msgErr?' err':'');m.textContent=msg;
+}
+el.addEventListener('click',e=>{
+  const sc=e.target.closest('[data-sc]');if(sc){scope=sc.dataset.sc==='all'?'all':+sc.dataset.sc;msg='';update();return;}
+  const cg=e.target.closest('[data-cg]');if(cg){selG=+cg.dataset.cg;update();return;}
+  const cb=e.target.closest('[data-cb]');if(cb){const k=selG+'-'+cb.dataset.cb;if(sel.has(k))sel.delete(k);else sel.add(k);msg='';update();return;}
+  if(e.target.closest('#m9cball')){for(let m=0;m<NBLOC;m++)sel.add(selG+'-'+m);msg='';update();return;}
+  if(e.target.closest('#m9cbno')){for(let m=0;m<NBLOC;m++)sel.delete(selG+'-'+m);msg='';update();return;}
+  const del=e.target.closest('[data-del]');if(del){CAR.splice(+del.dataset.del,1);sv(KC,CAR);msg='';update();return;}
+  const dl=e.target.closest('[data-dl]');if(dl){const k=dl.dataset.dl;CAR=CAR.filter(x=>x.label.trim().toLowerCase()!==k);sv(KC,CAR);msg='';update();return;}
+  if(e.target.closest('#m9save')){
+    const label=(el.querySelector('#m9lab').value.trim()||nextLabel()),lk=label.toLowerCase();
+    const blocs=[...sel].map(k=>k.split('-').map(Number)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    const fail=t=>{msg=t;msgErr=true;update();};
+    if(!blocs.length)return fail('Cochez au moins un bloc.');
+    const same=x=>x.label.trim().toLowerCase()===lk;
+    const have=new Set(CAR.filter(same).map(x=>x.g+'-'+x.m));
+    const nw=blocs.filter(([g,m])=>!have.has(g+'-'+m)),skipped=blocs.length-nw.length;
+    if(!nw.length)return fail('Ces blocs sont déjà dans le carnet pour '+label+'.');
+    const unit=NCB*6*B.p,add=nw.length*unit,usedT=CAR.filter(same).reduce((a,x)=>a+x.mise,0),usedAll=CAR.reduce((a,x)=>a+x.mise,0);
+    if(BUDD>0&&usedT+add>BUDD){const r=Math.max(0,BUDD-usedT);return fail('Mise refusée : '+fmt(usedT+add)+' dépasserait le budget du tirage '+label+' ('+fmt(BUDD)+'). Il reste '+fmt(r)+', soit '+Math.floor(r/unit)+' bloc'+(Math.floor(r/unit)>1?'s':'')+'.');}
+    if(BUD>0&&usedAll+add>BUD){const r=Math.max(0,BUD-usedAll);return fail('Mise refusée : '+fmt(usedAll+add)+' dépasserait votre budget total de '+fmt(BUD)+'. Il reste '+fmt(r)+', soit '+Math.floor(r/unit)+' bloc'+(Math.floor(r/unit)>1?'s':'')+'.');}
+    nw.forEach(([g,m])=>CAR.push({label,g,m,mise:unit,t:Date.now()}));sv(KC,CAR);
+    msg=nw.length+' bloc'+(nw.length>1?'s':'')+' enregistré'+(nw.length>1?'s':'')+' pour '+label+' : '+fmt(add)+(skipped?' ('+skipped+' déjà présent'+(skipped>1?'s':'')+')':'')+'.';msgErr=false;
+    sel.clear();labelTxt='';el.querySelector('#m9lab').value='';update();
+  }
+});
+el.addEventListener('input',e=>{if(e.target.id==='m9lab')labelTxt=e.target.value;});
+el.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='m9dd'){dedupe=t.checked;update();return;}
+  if(t.dataset.k){const k=t.dataset.k==='p'?'p':+t.dataset.k;B[k]=Math.max(k==='p'?1:0,Math.round(+t.value||0));t.value=B[k];sv(KB,B);update();return;}
+  if(t.id==='m9bud'){BUD=Math.max(0,Math.round(+t.value||0));t.value=BUD;sv(KG,BUD);msg='';update();return;}
+  if(t.id==='m9bdt'){BUDD=Math.max(0,Math.round(+t.value||0));t.value=BUDD;sv(KD,BUDD);msg='';update();}
+});
+build();update();
+{const _rc=renderCounter;renderCounter=function(){_rc();update();};}
+})();
+</script>
+<script>
+// Fonctionnement hors ligne : le service worker garde l'application en mémoire sur le téléphone
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+</script>
+</body>
+</html>
